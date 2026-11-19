@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Image and Text</title>
+  
+  <!-- CSS Styles go inside the style tag -->
+  <style>
+    .container {
+      display: flex;             /* Activates Flexbox */
+      align-items: center;       /* Vertically centers the image and text */
+      gap: 20px;                 /* Adds space between the image and text */
+      max-width: 600px;          /* Optional: limits the width */
+      margin: 50px auto;         /* Optional: centers on the page */
+      padding: 20px;
+      border: 1px solid #ddd;    /* Optional: creates a box border */
+      border-radius: 12px;       /* Optional: rounds the box corners */
+    }
+
+    .image {
+      width: 150px;              /* Adjust image width as needed */
+      height: auto;              /* Maintains image aspect ratio */
+      border-radius: 8px;        /* Rounds the image corners */
+    }
+
+    .text-content {
+      flex: 1;                   /* Allows text area to fill remaining space */
+    }
+
+    .text-content h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .text-content p {
+      color: #666;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML Structure -->
+  <div class="container">
+    <img src="your-image.jpg" alt="Description of image" class="image">
+    <div class="text-content">
+      <h2>Heading Title</h2>
+      <p>This is the text that sits right beside your image inside the flex container. Everything is neatly organized in a single file!</p>
+    </div>
+  </div>
+
+</body>
+</html>

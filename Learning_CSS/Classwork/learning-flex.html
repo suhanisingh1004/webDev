@@ -21,7 +21,15 @@
   margin: 10px;
   padding: 20px;
   font-size: 30px;
+  border:5px outset black;
+  border-radius:12px;
 }
+
+.underline-text    { text-decoration: underline  rgb(65, 1, 12); }
+.overline-text     { text-decoration: overline; }
+.line-through-text { text-decoration: line-through; }
+.no-decoration     { text-decoration: none; }
+
 </style>
 </head>
 <body>
@@ -35,5 +43,10 @@
   </div>
 <p>Flexbox must have a parent element with display property set to flex or inline-flex.</p>
 <p>Direct child elements of the flex container automatically becomes flex items.</p>
+
+<p class="underline-text">This text has an underline.</p>
+<p class="overline-text">This text has an overline.</p>
+<p class="line-through-text">This text has a line through it.</p>
+<p class="no-decoration">This text has no decoration.</p>
 </body>
 </html>

@@ -1,0 +1,98 @@
+<!Doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+
+<body>
+    <h1>Event Registration Form</h1>
+    <p>This form showcases raw HTML input types without any css styling applied.</p>
+    <form action="/submit-page.php" method="post">
+        <fieldset>
+            <legend>Pearsonal Details(Text inputs)</legend>
+            <label for="name">Full Name (required) :</label>
+            <input id="name" type="text" name="name" placeholder="Suhani Singh">
+            <br>
+            <label for="email">Email :</label>
+            <input id="email" type="email" name="email" placeholder="suhani06@gmail.com">
+            <br>
+            <label for="phone">Phone Number :</label>
+            <input id="phone" type="tel" name="phone" value="1234-567-890">
+            <br>
+            <label for="passcode">Create a Passcode :</label>
+            <input id="passcode" type="password" name="passcode">
+            <br>
+            <label for="country">Choose your country:</label>
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Attendance preferences</legend>
+            <label for="ticket">Ticket Type :</label>
+            <select id="ticket" name="ticket">
+                <option value="" disabled selected>Select an option</option>
+                <option value="student"> Student(free)</option>
+                <option value="adult">Adults</option>
+                <option value="vip">V.I.P</option>
+            </select>
+            <br>
+            <p>Choose your learning track :</p>
+            <input id="track" type="radio" name="track">
+            <label for="track">Web Development </label>
+            <br>
+            <input id="track" type="radio" name="track">
+            <label for="track">D.S.A. </label>
+            <br>
+            <input id="track" type="radio" name="track">
+            <label for="track">UI/UX design </label>
+            <br>
+            <p>Dietary Requirements :</p>
+            <input id="diet" type="checkbox" name="diet">
+            <label for="diet">Vegetarian </label>
+            <br>
+            <input id="diet" type="checkbox" name="diet">
+            <label for="diet">Vegan</label>
+            <br>
+            <input id="diet" type="checkbox" name="diet">
+            <label for="diet">Gluten-Free</label>
+            <br>
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Scheduling and Logistics(Advanced Inputs)</legend>
+            <label for="guest">Additional Guests :</label>
+            <input id="guest" type="number" name="guest" value="0">
+            <br>
+            <label for="guest">Arrival Date :</label>
+            <input id="guest" type="date" name="guest" value="0">
+            <br>
+            <label for="guest">Arival Time :</label>
+            <input id="guest" type="time" name="guest" value="0">
+            <br>
+            <label for="level">Your current coding comfort level (1-10):</label>
+            <input id="level" type="range" min="1" max="10" value="5" name="level">
+            <br>
+            <label for="colour">Preferred T-shirt Colour : </label>
+            <input id="colour" type="color" name="colour" value="blue">
+            <br>
+            <label for="link">Portfolio Link :</label>
+            <input id="link" name="link" type="url" placeholder="http://example.com">
+            <br>
+            <label for="ids">Upload Student ID (PDF or Image ):</label>
+            <input id="ids" type="file" type="image" name="ids">
+            <br>
+            <label for="comment">Any special accomodation or questions ?</label>
+            <br>
+            <textarea id="comment" name="comment" rows="10" cols="50" placeholder="type your text here..."></textarea>
+        </fieldset>
+        <br>
+        <button type="submit">Submit Registration </button>
+        <button type="reset">Clear Form</button>
+        <br>
+    </form>
+
+</body>
+
+</html>

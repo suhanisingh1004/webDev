@@ -3,11 +3,12 @@
     {
       display: flex;
       background-color: rgb(155, 17, 230);
-      flex-direction: row;
-      gap: 0px;
-      flex-wrap: wrap;
+      flex-direction:column-end;
+      gap: 10px;
+      flex-wrap:wrap ;
       height:1000px;
-      justify-content: center;
+      align-items:flex-end;
+     
     }
 
     .container div 
@@ -18,4 +19,6 @@
       font-size: 30px;
       text-align: center;
       width: 500px;
+      justify-content: ;
+      align-items: ;
     }

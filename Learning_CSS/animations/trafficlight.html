@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>CSS Animated Traffic Light</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    div{
+        width:150px;
+        height:150px;
+        position:relative;
+        left: 50%;
+        border-radius:50%;
+        border: 2px solid black;
+    }
+    .div1{
+        animation-name: myanimation1;
+        animation-duration: 1s;
+       
+    }
+    .div2{
+        animation-name: myanimation2;
+        animation-delay: 1s;
+        animation-duration: 1s;
+    }
+    .div3{
+        animation-name: myanimation3;
+        animation-delay: 2s;
+        animation-duration: 1s;
+    }
+    @keyframes myanimation1 {
+        to {background-color:red;}
+    }
+    @keyframes myanimation2 {
+        to {background-color: yellow;}
+    }
+    @keyframes myanimation3 {
+        to {background-color: green;}
+    }
+  </style>
+</head>
+<body>
+    <div class="div1" style="text-align: center;">STOP</div>
+    <br>
+    <div class="div2" style="text-align: center;">GO</div>
+    <br>
+    <div class="div3" style="text-align: center;">SLOW</div>
+
+</body>
+</html>

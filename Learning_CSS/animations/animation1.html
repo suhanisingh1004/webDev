@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       div{
+        width:100px;
+        height:100px;
+        position:relative;
+        background-color: rgb(59, 194, 221);
+        border-radius:5%;
+       }
+        .div1{
+            animation-name: myanimation;
+            animation-duration: 8s;
+        }
+        .div2{
+            animation-name: myanimation;
+            animation-duration: 8s;
+        }
+        div:hover
+        {
+            background-color: pink;
+            animation-play-state: paused;
+        }
+       @keyframes myanimation {
+         0%   {background-color:rgb(220, 195, 56); left:0px; top:0px;}
+         25%  {background-color:yellow; left:300px; top:0px;}
+         50%  {background-color:rgb(132, 255, 0); left:400px; top:200px;}
+         75%  {background-color:rgb(6, 128, 0); left:100px; top:200px;}
+         100% {background-color:rgb(0, 255, 128); left:0px; top:0px;}
+        }
+    </style>
+</head>
+<body>
+    <div class="div1"></div>
+    <br>
+    <div class="div2"></div>
+</body>
+</html>

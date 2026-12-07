@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intro To Javascript</title>
+    <title>Intro to JavaScript</title>
     <style>
         button {
             background-color: blue;
@@ -15,11 +15,10 @@
 </head>
 
 <body>
-    <button onclick="alert('Button Clicked!')">Click Me</button>
-    <script>
-      
-            alert("Button Clicked!");
-    </script>
+    <h1 id="input">Hello World</h1>
+    <!-- <button onclick="alert('Button Clicked!')">CLICK ME</button> -->
+    <button onclick="document.getElementById('input').innerHTML = 'Hello JavaScript!';">CLICK ME</button>
+    <script src="script.js"></script>
 </body>
 
 </html>

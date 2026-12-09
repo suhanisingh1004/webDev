@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Aquarium</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; color: #1f2d3d;
+         background: linear-gradient(#0e2a47, #17496f); min-height: 100vh; }
+  h1 { text-align: center; color: white; margin: 6px 0 4px; }
+  .sub { text-align: center; color: #bcd6ec; margin: 0 0 20px; }
+  #wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
+
+  #tankBox { width: 640px; max-width: 100%; padding: 12px; border-radius: 18px;
+             background: #cfd8e3; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  #tank { width: 100%; display: block; border-radius: 8px; cursor: pointer; background: #4aa3df; }
+  .hint { text-align: center; font-size: 13px; color: #44546a; margin: 8px 0 0; }
+
+  #options { background: #f7fafc; border-radius: 14px; width: 290px; padding: 14px;
+             box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  .box { background: white; border: 1px solid #dbe4ee; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; color: #1b6ca8; }
+  .line { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-size: 14px; }
+  .line select { width: 130px; padding: 4px; }
+  .line input[type=color] { width: 50px; height: 28px; padding: 0; border: 1px solid #aab7c4; }
+  .line input[type=range] { width: 130px; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 14px; }
+  button { width: 100%; padding: 10px; margin-top: 8px; font-size: 15px; border: 0; border-radius: 8px;
+           color: white; background: #1b6ca8; cursor: pointer; }
+  button:hover { background: #14568a; }
+  button.pink { background: #d6457a; }
+  button.pink:hover { background: #b3355f; }
+</style>
+</head>
+<body>
+
+<h1>My Aquarium</h1>
+<p class="sub">Change the tank on the right. Click the water to drop food.</p>
+
+<div id="wrap">
+
+  <div id="tankBox">
+    <svg id="tank" viewBox="0 0 600 400">
+      <defs>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop id="w1" offset="0" stop-color="#7cc8f2"/>
+          <stop id="w2" offset="1" stop-color="#2a6fa8"/>
+        </linearGradient>
+      </defs>
+
+      <!-- water -->
+      <rect width="600" height="400" fill="url(#waterGrad)"/>
+
+      <!-- light rays from the top -->
+      <polygon points="80,0 130,0 230,350 120,350" fill="white" opacity="0.07"/>
+      <polygon points="260,0 330,0 400,350 300,350" fill="white" opacity="0.06"/>
+      <polygon points="460,0 500,0 570,350 490,350" fill="white" opacity="0.07"/>
+
+      <!-- sand -->
+      <path id="sand" d="M0 350 Q100 335 200 350 T400 350 T600 345 L600 400 L0 400 Z" fill="#e8d196"/>
+
+      <!-- rocks -->
+      <g id="rocks">
+        <ellipse cx="300" cy="352" rx="34" ry="20" fill="#7c8895"/>
+        <ellipse cx="340" cy="356" rx="22" ry="13" fill="#9aa5b1"/>
+        <ellipse cx="290" cy="345" rx="12" ry="6" fill="#a9b3be"/>
+      </g>
+
+      <!-- castle -->
+      <g id="castle">
+        <rect x="440" y="270" width="100" height="80" fill="#b9a7d6"/>
+        <rect x="425" y="240" width="32" height="110" fill="#a794c7"/>
+        <rect x="523" y="240" width="32" height="110" fill="#a794c7"/>
+        <rect x="425" y="231" width="8" height="10" fill="#a794c7"/>
+        <rect x="438" y="231" width="8" height="10" fill="#a794c7"/>
+        <rect x="451" y="231" width="6" height="10" fill="#a794c7"/>
+        <rect x="523" y="231" width="8" height="10" fill="#a794c7"/>
+        <rect x="536" y="231" width="8" height="10" fill="#a794c7"/>
+        <rect x="549" y="231" width="6" height="10" fill="#a794c7"/>
+        <path d="M480 350 L480 320 Q490 305 500 320 L500 350 Z" fill="#4a3a6b"/>
+        <rect x="438" y="262" width="8" height="14" rx="4" fill="#4a3a6b"/>
+        <rect x="534" y="262" width="8" height="14" rx="4" fill="#4a3a6b"/>
+      </g>
+
+      <!-- treasure chest -->
+      <g id="chest">
+        <rect x="130" y="325" width="64" height="25" fill="#8b5a2b"/>
+        <path d="M130 325 Q162 295 194 325 Z" fill="#a56a35"/>
+        <rect x="130" y="335" width="64" height="4" fill="#6b4220"/>
+        <rect x="157" y="320" width="10" height="12" fill="#ffd43b"/>
+      </g>
+
+      <!-- fish are added here by the script -->
+      <g id="fishLayer"></g>
+
+      <!-- seaweed -->
+      <g id="seaweed" fill="none" stroke-width="9" stroke-linecap="round">
+        <path class="weed" data-x="70" stroke="#2f9e44" d="M70 350 Q50 320 70 295 Q90 270 70 245"/>
+        <path class="weed" data-x="95" stroke="#2f9e44" d="M95 350 Q115 325 95 305 Q80 285 98 265"/>
+        <path class="weed" data-x="370" stroke="#2f9e44" d="M370 350 Q350 325 370 300 Q390 280 372 258"/>
+        <path class="weed" data-x="575" stroke="#2f9e44" d="M575 350 Q555 320 575 295 Q595 270 577 245"/>
+      </g>
+
+      <g id="bubbles"></g>
+      <g id="foodLayer"></g>
+
+      <!-- dark layer for night mode -->
+      <rect id="night" width="600" height="400" fill="#001133" opacity="0" style="pointer-events:none"/>
+    </svg>
+    <p class="hint">Tip: click anywhere in the water to drop a pinch of food.</p>
+  </div>
+
+  <div id="options">
+
+    <div class="box">
+      <h3>Tank</h3>
+      <div class="line"><span>Water color</span><input type="color" id="waterColor" value="#4aa3df"></div>
+      <div class="line"><span>Sand color</span><input type="color" id="sandColor" value="#e8d196"></div>
+      <div class="line"><span>Lights</span>
+        <select id="lights">
+          <option value="day">Day</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+      <div class="line"><span>Fish speed</span><input type="range" id="speed" min="0" max="4" step="0.5" value="1"></div>
+    </div>
+
+    <div class="box">
+      <h3>Fish</h3>
+      <div class="line"><span>How many</span>
+        <select id="fishCount">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="line"><span>Change fish</span>
+        <select id="whichFish">
+          <option value="0">Fish 1</option>
+          <option value="1">Fish 2</option>
+          <option value="2">Fish 3</option>
+          <option value="3">Fish 4</option>
+          <option value="4">Fish 5</option>
+        </select>
+      </div>
+      <div class="line"><span>Color</span><input type="color" id="fishColor"></div>
+      <div class="line"><span>Shape</span>
+        <select id="fishShape">
+          <option value="round">Round</option>
+          <option value="long">Long</option>
+          <option value="big">Big</option>
+        </select>
+      </div>
+      <div class="line"><span>Stripe</span><input type="checkbox" id="fishStripe"></div>
+    </div>
+
+    <div class="box">
+      <h3>Decorations</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="showCastle" checked> Castle</label>
+        <label><input type="checkbox" id="showChest" checked> Chest</label>
+        <label><input type="checkbox" id="showRocks" checked> Rocks</label>
+        <label><input type="checkbox" id="showWeed" checked> Seaweed</label>
+        <label><input type="checkbox" id="showBubbles" checked> Bubbles</label>
+      </div>
+      <div class="line"><span>Seaweed color</span><input type="color" id="weedColor" value="#2f9e44"></div>
+    </div>
+
+    <button id="feedButton">Feed the fish</button>
+    <button id="surpriseButton" class="pink">Surprise me</button>
+  </div>
+
+</div>
+
+<script>
+  var NS = "http://www.w3.org/2000/svg";
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  // makes a new SVG shape and puts it inside a parent
+  function make(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) {
+      e.setAttribute(k, attrs[k]);
+    }
+    parent.appendChild(e);
+    return e;
+  }
+
+  // makes a color lighter (amount above 0) or darker (amount below 0)
+  function shade(hex, amount) {
+    var r = parseInt(hex.substr(1, 2), 16);
+    var gr = parseInt(hex.substr(3, 2), 16);
+    var b = parseInt(hex.substr(5, 2), 16);
+    if (amount > 0) {
+      r = r + (255 - r) * amount;
+      gr = gr + (255 - gr) * amount;
+      b = b + (255 - b) * amount;
+    } else {
+      r = r * (1 + amount);
+      gr = gr * (1 + amount);
+      b = b * (1 + amount);
+    }
+    return "rgb(" + Math.round(r) + "," + Math.round(gr) + "," + Math.round(b) + ")";
+  }
+
+  function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  var shapes = { round: [26, 22], long: [38, 14], big: [34, 26] };
+  var startColors = ["#ff8c42", "#ff6b9d", "#ffd43b", "#9775fa", "#69db7c"];
+  var startShapes = ["round", "long", "big", "round", "long"];
+
+  var fishes = [];
+  var bubbleList = [];
+  var foodList = [];
+  var feedTime = 0;
+  var time = 0;
+
+  // ----- make the 5 fish -----
+  for (var i = 0; i < 5; i++) {
+    var f = {};
+    f.color = startColors[i];
+    f.shape = startShapes[i];
+    f.stripe = (i % 2 == 0);
+    f.x = 90 + i * 100;
+    f.y = 70 + i * 45;
+    f.dir = (i % 2 == 0) ? 1 : -1;
+    f.speed = 0.7 + i * 0.25;
+    f.phase = i * 2;
+    f.on = (i < 4);
+
+    f.g = make("g", {}, $("fishLayer"));
+    f.tail = make("polygon", {}, f.g);
+    f.fin = make("polygon", {}, f.g);
+    f.body = make("ellipse", { cx: 0, cy: 0 }, f.g);
+    f.belly = make("ellipse", { cx: 0, fill: "white", opacity: 0.25 }, f.g);
+    f.stripeEl = make("ellipse", { cy: 0, rx: 4, fill: "white", opacity: 0.55 }, f.g);
+    f.eye = make("circle", { r: 5, fill: "white" }, f.g);
+    f.pupil = make("circle", { r: 2.5, fill: "#222" }, f.g);
+
+    drawFish(f);
+    placeFish(f);
+    fishes.push(f);
+  }
+
+  function placeFish(f) {
+    f.g.setAttribute("transform", "translate(" + f.x + "," + f.y + ") scale(" + f.dir + ",1)");
+  }
+
+  function drawFish(f) {
+    var rx = shapes[f.shape][0];
+    var ry = shapes[f.shape][1];
+
+    f.body.setAttribute("rx", rx);
+    f.body.setAttribute("ry", ry);
+    f.body.setAttribute("fill", f.color);
+
+    f.belly.setAttribute("cy", ry * 0.4);
+    f.belly.setAttribute("rx", rx * 0.8);
+    f.belly.setAttribute("ry", ry * 0.45);
+
+    f.tail.setAttribute("points", (-rx + 4) + ",0 " + (-rx - 24) + "," + (-ry * 0.9) + " " + (-rx - 24) + "," + (ry * 0.9));
+    f.tail.setAttribute("fill", shade(f.color, -0.15));
+
+    f.fin.setAttribute("points", "-6," + (-ry + 3) + " 8," + (-ry - 14) + " 18," + (-ry + 3));
+    f.fin.setAttribute("fill", shade(f.color, -0.15));
+
+    f.stripeEl.setAttribute("cx", rx * 0.25);
+    f.stripeEl.setAttribute("ry", ry * 0.85);
+    f.stripeEl.style.display = f.stripe ? "inline" : "none";
+
+    f.eye.setAttribute("cx", rx * 0.55);
+    f.eye.setAttribute("cy", -ry * 0.25);
+    f.pupil.setAttribute("cx", rx * 0.6);
+    f.pupil.setAttribute("cy", -ry * 0.25);
+  }
+
+  // ----- bubbles -----
+  for (var b = 0; b < 8; b++) {
+    var bub = {};
+    bub.x = Math.random() * 560 + 20;
+    bub.y = Math.random() * 340;
+    bub.speed = 0.4 + Math.random() * 0.8;
+    bub.el = make("circle", { r: 3 + Math.random() * 5, fill: "none", stroke: "white", "stroke-width": 2, opacity: 0.8 }, $("bubbles"));
+    bubbleList.push(bub);
+  }
+
+  function showHide(id, show) {
+    $(id).style.display = show ? "inline" : "none";
+  }
+
+  // ----- apply the tank options -----
+  function update() {
+    var water = $("waterColor").value;
+    $("tank").style.background = water;
+    $("w1").setAttribute("stop-color", shade(water, 0.3));
+    $("w2").setAttribute("stop-color", shade(water, -0.4));
+    $("sand").setAttribute("fill", $("sandColor").value);
+
+    var weeds = document.getElementsByClassName("weed");
+    for (var i = 0; i < weeds.length; i++) {
+      weeds[i].setAttribute("stroke", $("weedColor").value);
+    }
+
+    $("night").setAttribute("opacity", $("lights").value == "night" ? 0.55 : 0);
+
+    var count = Number($("fishCount").value);
+    for (var j = 0; j < fishes.length; j++) {
+      fishes[j].on = (j < count);
+      fishes[j].g.style.display = fishes[j].on ? "inline" : "none";
+    }
+
+    showHide("castle", $("showCastle").checked);
+    showHide("chest", $("showChest").checked);
+    showHide("rocks", $("showRocks").checked);
+    showHide("seaweed", $("showWeed").checked);
+    showHide("bubbles", $("showBubbles").checked);
+  }
+
+  // ----- options for the chosen fish -----
+  function loadFish() {
+    var f = fishes[$("whichFish").value];
+    $("fishColor").value = f.color;
+    $("fishShape").value = f.shape;
+    $("fishStripe").checked = f.stripe;
+  }
+
+  function changeFish() {
+    var f = fishes[$("whichFish").value];
+    f.color = $("fishColor").value;
+    f.shape = $("fishShape").value;
+    f.stripe = $("fishStripe").checked;
+    drawFish(f);
+  }
+
+  // ----- food -----
+  function dropFood(x, y) {
+    var food = {};
+    food.x = x;
+    food.y = y;
+    food.el = make("circle", { r: 3.5, fill: "#b5651d" }, $("foodLayer"));
+    foodList.push(food);
+  }
+
+  $("feedButton").addEventListener("click", function () {
+    for (var i = 0; i < 8; i++) {
+      dropFood(Math.random() * 500 + 50, -Math.random() * 40);
+    }
+  });
+
+  // click the water to drop food where you click
+  $("tank").addEventListener("click", function (e) {
+    var box = $("tank").getBoundingClientRect();
+    var x = (e.clientX - box.left) * 600 / box.width;
+    var y = (e.clientY - box.top) * 400 / box.height;
+    dropFood(x, y);
+  });
+
+  function eat(food) {
+    var spot = foodList.indexOf(food);
+    if (spot >= 0) {
+      $("foodLayer").removeChild(food.el);
+      foodList.splice(spot, 1);
+    }
+  }
+
+  $("surpriseButton").addEventListener("click", function () {
+    $("waterColor").value = pick(["#4aa3df", "#2b8a8a", "#6c8ee0", "#3b6ea5", "#58b8a0"]);
+    $("sandColor").value = pick(["#e8d196", "#f3e2b3", "#d9b98a", "#cfd8dc"]);
+    for (var i = 0; i < fishes.length; i++) {
+      fishes[i].color = pick(["#ff8c42", "#ff6b9d", "#ffd43b", "#9775fa", "#69db7c", "#ff5252", "#22b8cf"]);
+      fishes[i].shape = pick(["round", "long", "big"]);
+      fishes[i].stripe = (Math.random() > 0.5);
+      drawFish(fishes[i]);
+    }
+    update();
+    loadFish();
+  });
+
+  // ----- connect the options -----
+  var tankOptions = ["waterColor", "sandColor", "lights", "fishCount", "showCastle", "showChest", "showRocks", "showWeed", "showBubbles", "weedColor"];
+  for (var t = 0; t < tankOptions.length; t++) {
+    $(tankOptions[t]).addEventListener("input", update);
+    $(tankOptions[t]).addEventListener("change", update);
+  }
+
+  var fishOptions = ["fishColor", "fishShape", "fishStripe"];
+  for (var u = 0; u < fishOptions.length; u++) {
+    $(fishOptions[u]).addEventListener("input", changeFish);
+    $(fishOptions[u]).addEventListener("change", changeFish);
+  }
+
+  $("whichFish").addEventListener("change", loadFish);
+
+  // ----- the animation -----
+  function animate() {
+    time = time + 1;
+    var speedSetting = Number($("speed").value);
+
+    // fish
+    for (var i = 0; i < fishes.length; i++) {
+      var f = fishes[i];
+      if (!f.on) { continue; }
+
+      if (foodList.length > 0) {
+        // swim to the nearest piece of food
+        var near = foodList[0];
+        var nearDist = 100000;
+        for (var k = 0; k < foodList.length; k++) {
+          var d = Math.abs(foodList[k].x - f.x) + Math.abs(foodList[k].y - f.y);
+          if (d < nearDist) { nearDist = d; near = foodList[k]; }
+        }
+        var dx = near.x - f.x;
+        var dy = near.y - f.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 16) {
+          eat(near);
+        } else {
+          var sp = 1.8 + speedSetting * 0.4;
+          f.x = f.x + dx / dist * sp;
+          f.y = f.y + dy / dist * sp;
+          if (dx > 2) { f.dir = 1; }
+          if (dx < -2) { f.dir = -1; }
+        }
+      } else {
+        // swim left and right, drifting up and down a little
+        f.x = f.x + f.dir * f.speed * speedSetting * 0.7;
+        f.y = f.y + Math.sin(time / 40 + f.phase) * 0.4 * speedSetting;
+        if (f.x > 550) { f.dir = -1; }
+        if (f.x < 50) { f.dir = 1; }
+        if (f.y < 45) { f.y = 45; }
+        if (f.y > 300) { f.y = 300; }
+      }
+      placeFish(f);
+    }
+
+    // bubbles
+    for (var j = 0; j < bubbleList.length; j++) {
+      var bu = bubbleList[j];
+      bu.y = bu.y - bu.speed;
+      if (bu.y < 0) {
+        bu.y = 340;
+        bu.x = Math.random() * 560 + 20;
+      }
+      bu.el.setAttribute("cx", bu.x + Math.sin(time / 20 + j) * 4);
+      bu.el.setAttribute("cy", bu.y);
+    }
+
+    // food falls slowly
+    for (var m = foodList.length - 1; m >= 0; m--) {
+      var fd = foodList[m];
+      fd.y = fd.y + 0.8;
+      fd.el.setAttribute("cx", fd.x);
+      fd.el.setAttribute("cy", fd.y);
+      if (fd.y > 338) {
+        eat(fd);
+      }
+    }
+
+    // seaweed sways
+    var weeds = document.getElementsByClassName("weed");
+    for (var w = 0; w < weeds.length; w++) {
+      var angle = Math.sin(time / 50 + w) * 4;
+      var baseX = weeds[w].getAttribute("data-x");
+      weeds[w].setAttribute("transform", "rotate(" + angle + " " + baseX + " 350)");
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // start
+  update();
+  loadFish();
+  animate();
+</script>
+
+</body>
+</html>

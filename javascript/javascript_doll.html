@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dress up the doll</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f0f5; margin: 0; padding: 20px; }
+  h1 { text-align: center; }
+  #wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+  #doll { width: 320px; border-radius: 16px; }
+  #options { background: white; padding: 20px; border-radius: 12px; width: 260px; }
+  #options label { display: block; margin-top: 12px; font-weight: bold; }
+  #options select, #options input { width: 100%; margin-top: 4px; }
+  #options input { height: 34px; }
+</style>
+</head>
+<body>
+
+<h1>Dress up the doll</h1>
+
+<div id="wrap">
+
+  <svg id="doll" viewBox="0 0 400 540">
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="6" cy="6" r="3" fill="white"/>
+        <circle cx="17" cy="17" r="3" fill="white"/>
+      </pattern>
+      <pattern id="stripes" width="18" height="18" patternUnits="userSpaceOnUse">
+        <rect width="9" height="18" fill="white" opacity="0.5"/>
+      </pattern>
+      <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="12" height="12" fill="white" opacity="0.5"/>
+        <rect x="12" y="12" width="12" height="12" fill="white" opacity="0.5"/>
+      </pattern>
+    </defs>
+
+    <!-- background -->
+    <rect id="bg" width="400" height="540" fill="#ffd9e8"/>
+
+    <!-- hair at the back (one group per style) -->
+    <g id="hair-long">
+      <path class="hair" d="M138 150 Q134 88 200 86 Q266 88 262 150 L280 340 Q200 358 120 340 Z"/>
+    </g>
+    <g id="hair-bob">
+      <path class="hair" d="M136 160 Q134 88 200 86 Q266 88 264 160 L270 222 Q200 240 130 222 Z"/>
+    </g>
+    <g id="hair-ponytail">
+      <path class="hair" d="M142 150 Q140 88 200 86 Q260 88 258 150 Z"/>
+      <path class="hair" d="M250 118 Q318 108 312 195 Q306 258 276 282 Q292 205 252 152 Z"/>
+      <circle class="accent" cx="254" cy="124" r="7"/>
+    </g>
+    <g id="hair-pigtails">
+      <path class="hair" d="M142 150 Q140 88 200 86 Q260 88 258 150 Z"/>
+      <path class="hair" d="M144 130 Q90 150 106 240 Q136 246 142 200 Z"/>
+      <path class="hair" d="M256 130 Q310 150 294 240 Q264 246 258 200 Z"/>
+      <circle class="accent" cx="144" cy="134" r="7"/>
+      <circle class="accent" cx="256" cy="134" r="7"/>
+    </g>
+    <g id="hair-bun">
+      <circle class="hair" cx="200" cy="70" r="28"/>
+      <path class="hair" d="M142 150 Q140 88 200 86 Q260 88 258 150 Z"/>
+    </g>
+    <g id="hair-curly">
+      <circle class="hair" cx="145" cy="120" r="27"/>
+      <circle class="hair" cx="156" cy="96" r="27"/>
+      <circle class="hair" cx="180" cy="80" r="27"/>
+      <circle class="hair" cx="205" cy="76" r="27"/>
+      <circle class="hair" cx="230" cy="80" r="27"/>
+      <circle class="hair" cx="252" cy="96" r="27"/>
+      <circle class="hair" cx="262" cy="120" r="27"/>
+      <circle class="hair" cx="140" cy="160" r="27"/>
+      <circle class="hair" cx="266" cy="160" r="27"/>
+      <circle class="hair" cx="138" cy="202" r="27"/>
+      <circle class="hair" cx="268" cy="202" r="27"/>
+      <circle class="hair" cx="144" cy="238" r="27"/>
+      <circle class="hair" cx="262" cy="238" r="27"/>
+    </g>
+
+    <!-- legs and shoes -->
+    <path class="skinline" d="M185 330 L185 500 M215 330 L215 500" stroke-width="15" stroke-linecap="round"/>
+    <ellipse class="accent" cx="183" cy="508" rx="17" ry="8"/>
+    <ellipse class="accent" cx="217" cy="508" rx="17" ry="8"/>
+
+    <!-- neck -->
+    <rect class="skin" x="189" y="198" width="22" height="34" rx="8"/>
+
+    <!-- dress (shape and pattern are changed by the script) -->
+    <path id="dress" d=""/>
+    <path id="pattern" d="" fill="none"/>
+
+    <!-- arms and hands -->
+    <path class="skinline" d="M164 240 Q136 288 122 334 M236 240 Q264 288 278 334" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle class="skin" cx="122" cy="338" r="9"/>
+    <circle class="skin" cx="278" cy="338" r="9"/>
+
+    <!-- head and face -->
+    <ellipse class="skin" cx="200" cy="150" rx="55" ry="58"/>
+    <ellipse cx="180" cy="160" rx="6" ry="8" fill="#3a2a55"/>
+    <ellipse cx="220" cy="160" rx="6" ry="8" fill="#3a2a55"/>
+    <circle cx="182" cy="156" r="2" fill="white"/>
+    <circle cx="222" cy="156" r="2" fill="white"/>
+    <circle cx="164" cy="182" r="9" fill="#ff7a8a" opacity="0.4"/>
+    <circle cx="236" cy="182" r="9" fill="#ff7a8a" opacity="0.4"/>
+    <path d="M190 184 Q200 195 210 184" stroke="#b5483a" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- front hair (fringe) -->
+    <path class="hair" d="M142 150 Q138 88 200 85 Q262 88 258 150 Q246 118 214 108 Q196 128 142 150 Z"/>
+
+    <!-- accessories -->
+    <g id="bow">
+      <path class="accent" d="M152 108 L126 93 L126 123 Z"/>
+      <path class="accent" d="M152 108 L178 93 L178 123 Z"/>
+      <circle cx="152" cy="108" r="6" fill="#444"/>
+    </g>
+    <g id="flower">
+      <circle class="accent" cx="163" cy="108" r="9"/>
+      <circle class="accent" cx="155" cy="118" r="9"/>
+      <circle class="accent" cx="143" cy="114" r="9"/>
+      <circle class="accent" cx="143" cy="101" r="9"/>
+      <circle class="accent" cx="155" cy="97" r="9"/>
+      <circle cx="152" cy="108" r="6" fill="#ffe066"/>
+    </g>
+  </svg>
+
+  <div id="options">
+    <label>Dress style</label>
+    <select id="dressStyle">
+      <option value="aline">A-line</option>
+      <option value="ball">Ball gown</option>
+      <option value="mini">Mini</option>
+      <option value="long">Long gown</option>
+    </select>
+
+    <label>Dress pattern</label>
+    <select id="dressPattern">
+      <option value="plain">Plain</option>
+      <option value="dots">Polka dots</option>
+      <option value="stripes">Stripes</option>
+      <option value="checks">Checks</option>
+    </select>
+
+    <label>Dress color</label>
+    <input type="color" id="dressColor" value="#e85d8a">
+
+    <label>Hair style</label>
+    <select id="hairStyle">
+      <option value="long">Long</option>
+      <option value="bob">Bob</option>
+      <option value="ponytail">Ponytail</option>
+      <option value="pigtails">Pigtails</option>
+      <option value="bun">Bun</option>
+      <option value="curly">Curly</option>
+    </select>
+
+    <label>Hair color</label>
+    <input type="color" id="hairColor" value="#4a2c17">
+
+    <label>Hair accessory</label>
+    <select id="accessory">
+      <option value="bow">Bow</option>
+      <option value="flower">Flower</option>
+      <option value="none">None</option>
+    </select>
+
+    <label>Bow / shoes color</label>
+    <input type="color" id="accentColor" value="#ffd23f">
+
+    <label>Skin color</label>
+    <input type="color" id="skinColor" value="#f2c8a5">
+
+    <label>Background color</label>
+    <input type="color" id="bgColor" value="#ffd9e8">
+  </div>
+
+</div>
+
+<script>
+  // the four dress shapes
+  var dressShapes = {
+    aline: "M170 228 L230 228 L226 290 L275 425 Q200 440 125 425 L174 290 Z",
+    ball:  "M170 228 L230 228 L226 285 C300 310 330 400 345 448 Q200 482 55 448 C70 400 100 310 174 285 Z",
+    mini:  "M170 228 L230 228 L227 285 L264 358 Q200 372 136 358 L173 285 Z",
+    long:  "M170 228 L230 228 L228 290 L242 484 Q200 494 158 484 L172 290 Z"
+  };
+
+  var hairStyles = ["long", "bob", "ponytail", "pigtails", "bun", "curly"];
+
+  // give every element with this class the same fill color
+  function colorAll(className, color) {
+    var items = document.getElementsByClassName(className);
+    for (var i = 0; i < items.length; i++) {
+      items[i].setAttribute("fill", color);
+    }
+  }
+
+  // give every element with this class the same line color
+  function strokeAll(className, color) {
+    var items = document.getElementsByClassName(className);
+    for (var i = 0; i < items.length; i++) {
+      items[i].setAttribute("stroke", color);
+    }
+  }
+
+  function update() {
+    // colors
+    colorAll("hair", document.getElementById("hairColor").value);
+    colorAll("skin", document.getElementById("skinColor").value);
+    strokeAll("skinline", document.getElementById("skinColor").value);
+    colorAll("accent", document.getElementById("accentColor").value);
+    document.getElementById("bg").setAttribute("fill", document.getElementById("bgColor").value);
+
+    // dress shape and color
+    var style = document.getElementById("dressStyle").value;
+    var dress = document.getElementById("dress");
+    dress.setAttribute("d", dressShapes[style]);
+    dress.setAttribute("fill", document.getElementById("dressColor").value);
+
+    // dress pattern (drawn on top of the dress)
+    var pattern = document.getElementById("dressPattern").value;
+    var patternPath = document.getElementById("pattern");
+    patternPath.setAttribute("d", dressShapes[style]);
+    if (pattern == "plain") {
+      patternPath.setAttribute("fill", "none");
+    } else {
+      patternPath.setAttribute("fill", "url(#" + pattern + ")");
+    }
+
+    // show only the chosen hair style
+    var chosenHair = document.getElementById("hairStyle").value;
+    for (var i = 0; i < hairStyles.length; i++) {
+      var group = document.getElementById("hair-" + hairStyles[i]);
+      if (hairStyles[i] == chosenHair) {
+        group.style.display = "inline";
+      } else {
+        group.style.display = "none";
+      }
+    }
+
+    // show only the chosen accessory
+    var acc = document.getElementById("accessory").value;
+    document.getElementById("bow").style.display = (acc == "bow") ? "inline" : "none";
+    document.getElementById("flower").style.display = (acc == "flower") ? "inline" : "none";
+  }
+
+  // run update whenever any option changes
+  var controls = document.querySelectorAll("#options select, #options input");
+  for (var i = 0; i < controls.length; i++) {
+    controls[i].addEventListener("input", update);
+  }
+
+  // draw the doll once when the page opens
+  update();
+</script>
+
+</body>
+</html>
